@@ -1,0 +1,65 @@
+[project]
+name = "credit-plans-service"
+version = "0.1.0"
+description = "Async FastAPI service for credits/plans"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "sqlalchemy[asyncio]>=2.0.0",
+  "aiomysql>=0.2.0",
+  "pydantic>=2.6",
+  "alembic>=1.13.0",
+  "python-multipart>=0.0.9",
+  "pandas>=2.0.0",
+  "openpyxl>=3.1.0",
+  "cryptography>=42"
+]
+
+[tool.setuptools]
+packages = { find = { where = ["."] } }
+
+[project.optional-dependencies]
+dev = [
+  "black==24.10.0",
+  "flake8==7.1.1",
+  "isort==5.13.2",
+  "flake8-bugbear==24.8.19"
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+extend-exclude = '''
+/(
+  \.venv
+  | venv
+  | build
+  | dist
+  | alembic/versions
+)/
+'''
+
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["app"]
+skip = [".venv","venv","build","dist","alembic/versions"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = [
+  "E203", 
+  "W503"  
+]
+select = ["E","W","F","B"]  
+exclude = [
+  ".git",
+  ".venv",
+  "venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "alembic/versions"
+]
